@@ -1,7 +1,9 @@
 import { Order } from '../modules/orders/domain/entities/order';
+import { OrderItem } from '../modules/orders/domain/entities/order-item';
+import { Money } from '../modules/orders/domain/value-objects/money';
 
 describe('Order', () => {
-  const itens = [{ productId: 'p1', quantity: 2, price: 1000 }];
+  const itens = [new OrderItem('p1', Money.fromCents(1000), 2)];
 
   it('cria o pedido com id, cliente e itens', () => {
     const order = new Order('o1', 'c1', itens);
@@ -49,5 +51,14 @@ describe('Order', () => {
 
     expect((order as any).setStatus).toBeUndefined();
     expect(Object.keys(order)).not.toContain('getStatus');
+  });
+
+  it('total soma o subtotal de todos os itens', () => {
+    const order = new Order('o1', 'c1', [
+      new OrderItem('p1', Money.fromCents(1990), 2),
+      new OrderItem('p2', Money.fromCents(500), 3),
+    ]);
+
+    expect(order.total().getCents()).toBe(5480);
   });
 });

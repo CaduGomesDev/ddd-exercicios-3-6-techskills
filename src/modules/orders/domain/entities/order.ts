@@ -1,8 +1,5 @@
-export type OrderItem = {
-  productId: string;
-  quantity: number;
-  price: number;
-};
+import { Money } from '../value-objects/money';
+import { OrderItem } from './order-item';
 
 export type OrderStatus = 'PENDING' | 'SHIPPED' | 'CANCELED';
 
@@ -21,6 +18,10 @@ export class Order {
 
   getStatus(): OrderStatus {
     return this.status;
+  }
+
+  total(): Money {
+    return this.items.reduce((soma, item) => soma.add(item.subtotal()), Money.zero());
   }
 
   ship(): void {
