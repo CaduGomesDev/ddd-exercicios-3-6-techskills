@@ -1,0 +1,17 @@
+{
+  "name": "ddd-exercicios-3-6-techskills",
+  "version": "1.0.0",
+  "description": "Exercicios 3 a 6 de DDD com Node.js: regras na entidade, objetos de valor Email e Money e OrderItem",
+  "scripts": {
+    "test": "jest"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5.9.3"
+  }
+}
